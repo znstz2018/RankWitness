@@ -1,0 +1,6 @@
+# Reference environment for Python 3.12
+numpy==1.26.4
+pandas==2.2.2
+z3-solver==4.13.4.0
+pytest==8.3.5
+ruff==0.11.11

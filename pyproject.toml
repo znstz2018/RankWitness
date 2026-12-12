@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rankwitness"
+version = "1.0.0"
+description = "Bounded property checking and replayable counterexamples for pandas evaluation scripts"
+requires-python = ">=3.10"
+readme = "README.md"
+license = {file = "LICENSE"}
+dependencies = ["pandas>=2.2,<3.1", "z3-solver>=4.13,<4.16"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "ruff==0.11.11"]
+
+[project.scripts]
+rankwitness = "rankwitness.cli:main"
+
+[tool.setuptools.package-data]
+rankwitness = ["viewer.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4","E7","E9","F","I","B","UP"]

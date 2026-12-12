@@ -1,0 +1,2044 @@
+{
+  "complete": {
+    "bounds": {
+      "failure": null,
+      "high": 100,
+      "low": 0,
+      "minimize": true,
+      "prune": true,
+      "tasks": 3,
+      "timeout_ms": 5000
+    },
+    "results": {
+      "coverage": "NO_WITNESS",
+      "dominance": "NO_WITNESS",
+      "duplicate": "NO_WITNESS",
+      "failure": "NO_WITNESS",
+      "monotonicity": "NO_WITNESS"
+    },
+    "sha256_lf": "8f31681d511f7232ee5fc8bbb6ab998dbd00dcbc1073a166d3a1d0b0eec055a2"
+  },
+  "fallback": {
+    "bounds": {
+      "failure": null,
+      "high": 100,
+      "low": 0,
+      "minimize": true,
+      "prune": true,
+      "tasks": 3,
+      "timeout_ms": 5000
+    },
+    "results": {
+      "coverage": {
+        "after": {
+          "active": [
+            1,
+            2,
+            3
+          ],
+          "rows": [
+            {
+              "model": "A",
+              "score": null,
+              "status": "timeout",
+              "task": 1
+            },
+            {
+              "model": "A",
+              "score": 0,
+              "status": "ok",
+              "task": 2
+            },
+            {
+              "model": "B",
+              "score": 0,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "B",
+              "score": 0,
+              "status": "ok",
+              "task": 2
+            }
+          ],
+          "scores": {
+            "A": 0.0,
+            "B": 0.0
+          },
+          "trace": [
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "used": {
+            "A": [
+              2
+            ],
+            "B": [
+              1,
+              2
+            ]
+          }
+        },
+        "before": {
+          "active": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "rows": [
+            {
+              "model": "A",
+              "score": 0,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "A",
+              "score": 0,
+              "status": "ok",
+              "task": 2
+            },
+            {
+              "model": "B",
+              "score": 0,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "B",
+              "score": 0,
+              "status": "ok",
+              "task": 2
+            }
+          ],
+          "scores": {
+            "A": 0.0,
+            "B": 0.0
+          },
+          "trace": [],
+          "used": {
+            "A": [
+              1,
+              2
+            ],
+            "B": [
+              1,
+              2
+            ]
+          }
+        },
+        "case": {
+          "change": "failure",
+          "index": 0,
+          "tasks": 2
+        }
+      },
+      "dominance": "NO_WITNESS",
+      "duplicate": {
+        "after": {
+          "active": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "rows": [
+            {
+              "model": "A",
+              "score": 0,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "A",
+              "score": 4,
+              "status": "ok",
+              "task": 2
+            },
+            {
+              "model": "B",
+              "score": 3,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "B",
+              "score": 0,
+              "status": "ok",
+              "task": 2
+            },
+            {
+              "model": "A",
+              "score": 0,
+              "status": "ok",
+              "task": 1
+            }
+          ],
+          "scores": {
+            "A": 1.3333333333333333,
+            "B": 1.5
+          },
+          "trace": [],
+          "used": {
+            "A": [
+              1,
+              2
+            ],
+            "B": [
+              1,
+              2
+            ]
+          }
+        },
+        "before": {
+          "active": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "rows": [
+            {
+              "model": "A",
+              "score": 0,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "A",
+              "score": 4,
+              "status": "ok",
+              "task": 2
+            },
+            {
+              "model": "B",
+              "score": 3,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "B",
+              "score": 0,
+              "status": "ok",
+              "task": 2
+            }
+          ],
+          "scores": {
+            "A": 2.0,
+            "B": 1.5
+          },
+          "trace": [],
+          "used": {
+            "A": [
+              1,
+              2
+            ],
+            "B": [
+              1,
+              2
+            ]
+          }
+        },
+        "case": {
+          "change": "duplicate",
+          "index": 0,
+          "tasks": 2
+        }
+      },
+      "failure": {
+        "after": {
+          "active": [
+            1,
+            2,
+            3
+          ],
+          "rows": [
+            {
+              "model": "A",
+              "score": null,
+              "status": "timeout",
+              "task": 1
+            },
+            {
+              "model": "A",
+              "score": 2,
+              "status": "ok",
+              "task": 2
+            },
+            {
+              "model": "B",
+              "score": 3,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "B",
+              "score": 0,
+              "status": "ok",
+              "task": 2
+            }
+          ],
+          "scores": {
+            "A": 2.0,
+            "B": 1.5
+          },
+          "trace": [
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "used": {
+            "A": [
+              2
+            ],
+            "B": [
+              1,
+              2
+            ]
+          }
+        },
+        "before": {
+          "active": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "rows": [
+            {
+              "model": "A",
+              "score": 0,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "A",
+              "score": 2,
+              "status": "ok",
+              "task": 2
+            },
+            {
+              "model": "B",
+              "score": 3,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "B",
+              "score": 0,
+              "status": "ok",
+              "task": 2
+            }
+          ],
+          "scores": {
+            "A": 1.0,
+            "B": 1.5
+          },
+          "trace": [],
+          "used": {
+            "A": [
+              1,
+              2
+            ],
+            "B": [
+              1,
+              2
+            ]
+          }
+        },
+        "case": {
+          "change": "failure",
+          "index": 0,
+          "tasks": 2
+        }
+      },
+      "monotonicity": "NO_WITNESS"
+    },
+    "sha256_lf": "3b995f93c91c0b2050baae906f3885f0969aa1787730a8ea9bca5228d01d6657"
+  },
+  "fastchat": {
+    "bounds": {
+      "failure": -1,
+      "high": 10,
+      "low": 1,
+      "minimize": true,
+      "prune": true,
+      "tasks": 3,
+      "timeout_ms": 5000
+    },
+    "results": {
+      "coverage": {
+        "after": {
+          "active": [
+            1,
+            2,
+            3
+          ],
+          "rows": [
+            {
+              "model": "A",
+              "score": -1,
+              "status": "timeout",
+              "task": 1
+            },
+            {
+              "model": "A",
+              "score": 1,
+              "status": "ok",
+              "task": 2
+            },
+            {
+              "model": "B",
+              "score": 1,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "B",
+              "score": 1,
+              "status": "ok",
+              "task": 2
+            }
+          ],
+          "scores": {
+            "A": 1.0,
+            "B": 1.0
+          },
+          "trace": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "used": {
+            "A": [
+              2
+            ],
+            "B": [
+              1,
+              2
+            ]
+          }
+        },
+        "before": {
+          "active": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "rows": [
+            {
+              "model": "A",
+              "score": 1,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "A",
+              "score": 1,
+              "status": "ok",
+              "task": 2
+            },
+            {
+              "model": "B",
+              "score": 1,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "B",
+              "score": 1,
+              "status": "ok",
+              "task": 2
+            }
+          ],
+          "scores": {
+            "A": 1.0,
+            "B": 1.0
+          },
+          "trace": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "used": {
+            "A": [
+              1,
+              2
+            ],
+            "B": [
+              1,
+              2
+            ]
+          }
+        },
+        "case": {
+          "change": "failure",
+          "index": 0,
+          "tasks": 2
+        }
+      },
+      "dominance": "NO_WITNESS",
+      "duplicate": {
+        "after": {
+          "active": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "rows": [
+            {
+              "model": "A",
+              "score": 1,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "A",
+              "score": 5,
+              "status": "ok",
+              "task": 2
+            },
+            {
+              "model": "B",
+              "score": 4,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "B",
+              "score": 1,
+              "status": "ok",
+              "task": 2
+            },
+            {
+              "model": "A",
+              "score": 1,
+              "status": "ok",
+              "task": 1
+            }
+          ],
+          "scores": {
+            "A": 2.3333333333333335,
+            "B": 2.5
+          },
+          "trace": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          ],
+          "used": {
+            "A": [
+              1,
+              2
+            ],
+            "B": [
+              1,
+              2
+            ]
+          }
+        },
+        "before": {
+          "active": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "rows": [
+            {
+              "model": "A",
+              "score": 1,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "A",
+              "score": 5,
+              "status": "ok",
+              "task": 2
+            },
+            {
+              "model": "B",
+              "score": 4,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "B",
+              "score": 1,
+              "status": "ok",
+              "task": 2
+            }
+          ],
+          "scores": {
+            "A": 3.0,
+            "B": 2.5
+          },
+          "trace": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "used": {
+            "A": [
+              1,
+              2
+            ],
+            "B": [
+              1,
+              2
+            ]
+          }
+        },
+        "case": {
+          "change": "duplicate",
+          "index": 0,
+          "tasks": 2
+        }
+      },
+      "failure": {
+        "after": {
+          "active": [
+            1,
+            2,
+            3
+          ],
+          "rows": [
+            {
+              "model": "A",
+              "score": -1,
+              "status": "timeout",
+              "task": 1
+            },
+            {
+              "model": "A",
+              "score": 3,
+              "status": "ok",
+              "task": 2
+            },
+            {
+              "model": "B",
+              "score": 3,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "B",
+              "score": 2,
+              "status": "ok",
+              "task": 2
+            }
+          ],
+          "scores": {
+            "A": 3.0,
+            "B": 2.5
+          },
+          "trace": [
+            [
+              1,
+              2,
+              3
+            ],
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "used": {
+            "A": [
+              2
+            ],
+            "B": [
+              1,
+              2
+            ]
+          }
+        },
+        "before": {
+          "active": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "rows": [
+            {
+              "model": "A",
+              "score": 1,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "A",
+              "score": 3,
+              "status": "ok",
+              "task": 2
+            },
+            {
+              "model": "B",
+              "score": 3,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "B",
+              "score": 2,
+              "status": "ok",
+              "task": 2
+            }
+          ],
+          "scores": {
+            "A": 2.0,
+            "B": 2.5
+          },
+          "trace": [
+            [
+              0,
+              1,
+              2,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "used": {
+            "A": [
+              1,
+              2
+            ],
+            "B": [
+              1,
+              2
+            ]
+          }
+        },
+        "case": {
+          "change": "failure",
+          "index": 0,
+          "tasks": 2
+        }
+      },
+      "monotonicity": "NO_WITNESS"
+    },
+    "sha256_lf": "602c3a16bd1457a7c58e39bf6b1945d3a12f88e34815bd1383520fc4e8454c8d"
+  },
+  "mean": {
+    "bounds": {
+      "failure": null,
+      "high": 100,
+      "low": 0,
+      "minimize": true,
+      "prune": true,
+      "tasks": 3,
+      "timeout_ms": 5000
+    },
+    "results": {
+      "coverage": {
+        "after": {
+          "active": [
+            1,
+            2,
+            3
+          ],
+          "rows": [
+            {
+              "model": "A",
+              "score": null,
+              "status": "timeout",
+              "task": 1
+            },
+            {
+              "model": "A",
+              "score": 0,
+              "status": "ok",
+              "task": 2
+            },
+            {
+              "model": "B",
+              "score": 0,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "B",
+              "score": 0,
+              "status": "ok",
+              "task": 2
+            }
+          ],
+          "scores": {
+            "A": 0.0,
+            "B": 0.0
+          },
+          "trace": [],
+          "used": {
+            "A": [
+              2
+            ],
+            "B": [
+              1,
+              2
+            ]
+          }
+        },
+        "before": {
+          "active": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "rows": [
+            {
+              "model": "A",
+              "score": 0,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "A",
+              "score": 0,
+              "status": "ok",
+              "task": 2
+            },
+            {
+              "model": "B",
+              "score": 0,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "B",
+              "score": 0,
+              "status": "ok",
+              "task": 2
+            }
+          ],
+          "scores": {
+            "A": 0.0,
+            "B": 0.0
+          },
+          "trace": [],
+          "used": {
+            "A": [
+              1,
+              2
+            ],
+            "B": [
+              1,
+              2
+            ]
+          }
+        },
+        "case": {
+          "change": "failure",
+          "index": 0,
+          "tasks": 2
+        }
+      },
+      "dominance": "NO_WITNESS",
+      "duplicate": {
+        "after": {
+          "active": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "rows": [
+            {
+              "model": "A",
+              "score": 0,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "A",
+              "score": 4,
+              "status": "ok",
+              "task": 2
+            },
+            {
+              "model": "B",
+              "score": 3,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "B",
+              "score": 0,
+              "status": "ok",
+              "task": 2
+            },
+            {
+              "model": "A",
+              "score": 0,
+              "status": "ok",
+              "task": 1
+            }
+          ],
+          "scores": {
+            "A": 1.3333333333333333,
+            "B": 1.5
+          },
+          "trace": [],
+          "used": {
+            "A": [
+              1,
+              2
+            ],
+            "B": [
+              1,
+              2
+            ]
+          }
+        },
+        "before": {
+          "active": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "rows": [
+            {
+              "model": "A",
+              "score": 0,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "A",
+              "score": 4,
+              "status": "ok",
+              "task": 2
+            },
+            {
+              "model": "B",
+              "score": 3,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "B",
+              "score": 0,
+              "status": "ok",
+              "task": 2
+            }
+          ],
+          "scores": {
+            "A": 2.0,
+            "B": 1.5
+          },
+          "trace": [],
+          "used": {
+            "A": [
+              1,
+              2
+            ],
+            "B": [
+              1,
+              2
+            ]
+          }
+        },
+        "case": {
+          "change": "duplicate",
+          "index": 0,
+          "tasks": 2
+        }
+      },
+      "failure": {
+        "after": {
+          "active": [
+            1,
+            2,
+            3
+          ],
+          "rows": [
+            {
+              "model": "A",
+              "score": null,
+              "status": "timeout",
+              "task": 1
+            },
+            {
+              "model": "A",
+              "score": 2,
+              "status": "ok",
+              "task": 2
+            },
+            {
+              "model": "B",
+              "score": 0,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "B",
+              "score": 3,
+              "status": "ok",
+              "task": 2
+            }
+          ],
+          "scores": {
+            "A": 2.0,
+            "B": 1.5
+          },
+          "trace": [],
+          "used": {
+            "A": [
+              2
+            ],
+            "B": [
+              1,
+              2
+            ]
+          }
+        },
+        "before": {
+          "active": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "rows": [
+            {
+              "model": "A",
+              "score": 0,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "A",
+              "score": 2,
+              "status": "ok",
+              "task": 2
+            },
+            {
+              "model": "B",
+              "score": 0,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "B",
+              "score": 3,
+              "status": "ok",
+              "task": 2
+            }
+          ],
+          "scores": {
+            "A": 1.0,
+            "B": 1.5
+          },
+          "trace": [],
+          "used": {
+            "A": [
+              1,
+              2
+            ],
+            "B": [
+              1,
+              2
+            ]
+          }
+        },
+        "case": {
+          "change": "failure",
+          "index": 0,
+          "tasks": 2
+        }
+      },
+      "monotonicity": "NO_WITNESS"
+    },
+    "sha256_lf": "840cbecb10a3787972658fd527d6e05b884eff59a868e26732c20d61538d1f5f"
+  },
+  "mteb": {
+    "bounds": {
+      "failure": null,
+      "high": 100,
+      "low": 0,
+      "minimize": true,
+      "prune": true,
+      "tasks": 3,
+      "timeout_ms": 5000
+    },
+    "results": {
+      "coverage": {
+        "after": {
+          "active": [
+            1,
+            2,
+            3
+          ],
+          "rows": [
+            {
+              "model": "A",
+              "score": null,
+              "status": "timeout",
+              "task": 1
+            },
+            {
+              "model": "A",
+              "score": 0,
+              "status": "ok",
+              "task": 2
+            },
+            {
+              "model": "B",
+              "score": 0,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "B",
+              "score": 0,
+              "status": "ok",
+              "task": 2
+            }
+          ],
+          "scores": {
+            "A": 0.0,
+            "B": 0.0
+          },
+          "trace": [],
+          "used": {
+            "A": [
+              2
+            ],
+            "B": [
+              1,
+              2
+            ]
+          }
+        },
+        "before": {
+          "active": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "rows": [
+            {
+              "model": "A",
+              "score": 0,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "A",
+              "score": 0,
+              "status": "ok",
+              "task": 2
+            },
+            {
+              "model": "B",
+              "score": 0,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "B",
+              "score": 0,
+              "status": "ok",
+              "task": 2
+            }
+          ],
+          "scores": {
+            "A": 0.0,
+            "B": 0.0
+          },
+          "trace": [],
+          "used": {
+            "A": [
+              1,
+              2
+            ],
+            "B": [
+              1,
+              2
+            ]
+          }
+        },
+        "case": {
+          "change": "failure",
+          "index": 0,
+          "tasks": 2
+        }
+      },
+      "dominance": "NO_WITNESS",
+      "duplicate": {
+        "after": {
+          "active": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "rows": [
+            {
+              "model": "A",
+              "score": 0,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "A",
+              "score": 4,
+              "status": "ok",
+              "task": 2
+            },
+            {
+              "model": "B",
+              "score": 3,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "B",
+              "score": 0,
+              "status": "ok",
+              "task": 2
+            },
+            {
+              "model": "A",
+              "score": 0,
+              "status": "ok",
+              "task": 1
+            }
+          ],
+          "scores": {
+            "A": 1.3333333333333333,
+            "B": 1.5
+          },
+          "trace": [],
+          "used": {
+            "A": [
+              1,
+              2
+            ],
+            "B": [
+              1,
+              2
+            ]
+          }
+        },
+        "before": {
+          "active": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "rows": [
+            {
+              "model": "A",
+              "score": 0,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "A",
+              "score": 4,
+              "status": "ok",
+              "task": 2
+            },
+            {
+              "model": "B",
+              "score": 3,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "B",
+              "score": 0,
+              "status": "ok",
+              "task": 2
+            }
+          ],
+          "scores": {
+            "A": 2.0,
+            "B": 1.5
+          },
+          "trace": [],
+          "used": {
+            "A": [
+              1,
+              2
+            ],
+            "B": [
+              1,
+              2
+            ]
+          }
+        },
+        "case": {
+          "change": "duplicate",
+          "index": 0,
+          "tasks": 2
+        }
+      },
+      "failure": {
+        "after": {
+          "active": [
+            1,
+            2,
+            3
+          ],
+          "rows": [
+            {
+              "model": "A",
+              "score": null,
+              "status": "timeout",
+              "task": 1
+            },
+            {
+              "model": "A",
+              "score": 2,
+              "status": "ok",
+              "task": 2
+            },
+            {
+              "model": "B",
+              "score": 3,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "B",
+              "score": 0,
+              "status": "ok",
+              "task": 2
+            }
+          ],
+          "scores": {
+            "A": 2.0,
+            "B": 1.5
+          },
+          "trace": [],
+          "used": {
+            "A": [
+              2
+            ],
+            "B": [
+              1,
+              2
+            ]
+          }
+        },
+        "before": {
+          "active": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "rows": [
+            {
+              "model": "A",
+              "score": 0,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "A",
+              "score": 2,
+              "status": "ok",
+              "task": 2
+            },
+            {
+              "model": "B",
+              "score": 3,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "B",
+              "score": 0,
+              "status": "ok",
+              "task": 2
+            }
+          ],
+          "scores": {
+            "A": 1.0,
+            "B": 1.5
+          },
+          "trace": [],
+          "used": {
+            "A": [
+              1,
+              2
+            ],
+            "B": [
+              1,
+              2
+            ]
+          }
+        },
+        "case": {
+          "change": "failure",
+          "index": 0,
+          "tasks": 2
+        }
+      },
+      "monotonicity": "NO_WITNESS"
+    },
+    "sha256_lf": "15086e936f97b2d4c5ba788e70e5d3c4f4e0f5c24efa0faa1249ad1881078255"
+  },
+  "threshold": {
+    "bounds": {
+      "failure": null,
+      "high": 100,
+      "low": 0,
+      "minimize": true,
+      "prune": true,
+      "tasks": 3,
+      "timeout_ms": 5000
+    },
+    "results": {
+      "coverage": {
+        "after": {
+          "active": [
+            0,
+            2,
+            3
+          ],
+          "rows": [
+            {
+              "model": "A",
+              "score": 50,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "A",
+              "score": 0,
+              "status": "ok",
+              "task": 2
+            },
+            {
+              "model": "B",
+              "score": 50,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "B",
+              "score": 50,
+              "status": "ok",
+              "task": 2
+            }
+          ],
+          "scores": {
+            "A": 50.0,
+            "B": 50.0
+          },
+          "trace": [
+            [
+              0,
+              2,
+              3
+            ]
+          ],
+          "used": {
+            "A": [
+              1
+            ],
+            "B": [
+              1,
+              2
+            ]
+          }
+        },
+        "before": {
+          "active": [
+            0,
+            2,
+            3
+          ],
+          "rows": [
+            {
+              "model": "A",
+              "score": 50,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "A",
+              "score": 0,
+              "status": "ok",
+              "task": 2
+            },
+            {
+              "model": "B",
+              "score": 50,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "B",
+              "score": 50,
+              "status": "ok",
+              "task": 2
+            }
+          ],
+          "scores": {
+            "A": 50.0,
+            "B": 50.0
+          },
+          "trace": [
+            [
+              0,
+              2,
+              3
+            ]
+          ],
+          "used": {
+            "A": [
+              1
+            ],
+            "B": [
+              1,
+              2
+            ]
+          }
+        },
+        "case": {
+          "change": "none",
+          "index": -1,
+          "tasks": 2
+        }
+      },
+      "dominance": {
+        "after": {
+          "active": [
+            0,
+            2,
+            3
+          ],
+          "rows": [
+            {
+              "model": "A",
+              "score": 52,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "A",
+              "score": 1,
+              "status": "ok",
+              "task": 2
+            },
+            {
+              "model": "B",
+              "score": 53,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "B",
+              "score": 50,
+              "status": "ok",
+              "task": 2
+            }
+          ],
+          "scores": {
+            "A": 52.0,
+            "B": 51.5
+          },
+          "trace": [
+            [
+              0,
+              2,
+              3
+            ]
+          ],
+          "used": {
+            "A": [
+              1
+            ],
+            "B": [
+              1,
+              2
+            ]
+          }
+        },
+        "before": {
+          "active": [
+            0,
+            2,
+            3
+          ],
+          "rows": [
+            {
+              "model": "A",
+              "score": 52,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "A",
+              "score": 1,
+              "status": "ok",
+              "task": 2
+            },
+            {
+              "model": "B",
+              "score": 53,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "B",
+              "score": 50,
+              "status": "ok",
+              "task": 2
+            }
+          ],
+          "scores": {
+            "A": 52.0,
+            "B": 51.5
+          },
+          "trace": [
+            [
+              0,
+              2,
+              3
+            ]
+          ],
+          "used": {
+            "A": [
+              1
+            ],
+            "B": [
+              1,
+              2
+            ]
+          }
+        },
+        "case": {
+          "change": "none",
+          "index": -1,
+          "tasks": 2
+        }
+      },
+      "duplicate": {
+        "after": {
+          "active": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "rows": [
+            {
+              "model": "A",
+              "score": 50,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "A",
+              "score": 54,
+              "status": "ok",
+              "task": 2
+            },
+            {
+              "model": "B",
+              "score": 53,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "B",
+              "score": 50,
+              "status": "ok",
+              "task": 2
+            },
+            {
+              "model": "A",
+              "score": 50,
+              "status": "ok",
+              "task": 1
+            }
+          ],
+          "scores": {
+            "A": 51.333333333333336,
+            "B": 51.5
+          },
+          "trace": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          ],
+          "used": {
+            "A": [
+              1,
+              2
+            ],
+            "B": [
+              1,
+              2
+            ]
+          }
+        },
+        "before": {
+          "active": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "rows": [
+            {
+              "model": "A",
+              "score": 50,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "A",
+              "score": 54,
+              "status": "ok",
+              "task": 2
+            },
+            {
+              "model": "B",
+              "score": 53,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "B",
+              "score": 50,
+              "status": "ok",
+              "task": 2
+            }
+          ],
+          "scores": {
+            "A": 52.0,
+            "B": 51.5
+          },
+          "trace": [
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "used": {
+            "A": [
+              1,
+              2
+            ],
+            "B": [
+              1,
+              2
+            ]
+          }
+        },
+        "case": {
+          "change": "duplicate",
+          "index": 0,
+          "tasks": 2
+        }
+      },
+      "failure": {
+        "after": {
+          "active": [
+            1,
+            2,
+            3
+          ],
+          "rows": [
+            {
+              "model": "A",
+              "score": null,
+              "status": "timeout",
+              "task": 1
+            },
+            {
+              "model": "A",
+              "score": 52,
+              "status": "ok",
+              "task": 2
+            },
+            {
+              "model": "B",
+              "score": 50,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "B",
+              "score": 53,
+              "status": "ok",
+              "task": 2
+            }
+          ],
+          "scores": {
+            "A": 52.0,
+            "B": 51.5
+          },
+          "trace": [
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "used": {
+            "A": [
+              2
+            ],
+            "B": [
+              1,
+              2
+            ]
+          }
+        },
+        "before": {
+          "active": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "rows": [
+            {
+              "model": "A",
+              "score": 50,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "A",
+              "score": 52,
+              "status": "ok",
+              "task": 2
+            },
+            {
+              "model": "B",
+              "score": 50,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "B",
+              "score": 53,
+              "status": "ok",
+              "task": 2
+            }
+          ],
+          "scores": {
+            "A": 51.0,
+            "B": 51.5
+          },
+          "trace": [
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "used": {
+            "A": [
+              1,
+              2
+            ],
+            "B": [
+              1,
+              2
+            ]
+          }
+        },
+        "case": {
+          "change": "failure",
+          "index": 0,
+          "tasks": 2
+        }
+      },
+      "monotonicity": {
+        "after": {
+          "active": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "rows": [
+            {
+              "model": "A",
+              "score": 50,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "A",
+              "score": 51,
+              "status": "ok",
+              "task": 2
+            },
+            {
+              "model": "B",
+              "score": 50,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "B",
+              "score": 50,
+              "status": "ok",
+              "task": 2
+            }
+          ],
+          "scores": {
+            "A": 50.5,
+            "B": 50.0
+          },
+          "trace": [
+            [
+              0,
+              1,
+              2,
+              3
+            ]
+          ],
+          "used": {
+            "A": [
+              1,
+              2
+            ],
+            "B": [
+              1,
+              2
+            ]
+          }
+        },
+        "before": {
+          "active": [
+            1,
+            2,
+            3
+          ],
+          "rows": [
+            {
+              "model": "A",
+              "score": 49,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "A",
+              "score": 51,
+              "status": "ok",
+              "task": 2
+            },
+            {
+              "model": "B",
+              "score": 50,
+              "status": "ok",
+              "task": 1
+            },
+            {
+              "model": "B",
+              "score": 50,
+              "status": "ok",
+              "task": 2
+            }
+          ],
+          "scores": {
+            "A": 51.0,
+            "B": 50.0
+          },
+          "trace": [
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "used": {
+            "A": [
+              2
+            ],
+            "B": [
+              1,
+              2
+            ]
+          }
+        },
+        "case": {
+          "change": "improve",
+          "index": 0,
+          "tasks": 2
+        }
+      }
+    },
+    "sha256_lf": "925188555fe12a5c14bc3e165c48dd4f612d8302902ec7577700795ef61f7a8f"
+  }
+}

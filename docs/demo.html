@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RankWitness · 评测脚本分析</title>
+<style>
+:root{--paper:#f4f5f9;--ink:#192338;--muted:#58667d;--edge:#dce1ec;--blue:#4342bd;--teal:#007563;--warn:#b53820;--mono:Consolas,"DejaVu Sans Mono",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}h1,h2,h3,p{margin:0}h1{font-size:30px;letter-spacing:-.9px}h2{font-size:21px}h3{font-size:16px}p,.sub,footer{color:var(--muted)}.wrap{max-width:1250px;margin:auto;padding:0 28px}
+header{background:#151f38;color:white}.flex,.bar,.brand,.row,.stats,.title,.controls{display:flex;gap:12px;align-items:center}.bar,.row,.title{justify-content:space-between;flex-wrap:wrap}.bar{height:66px}.brand{font-size:21px;letter-spacing:-.5px;font-weight:650}.brand b{color:#a7c1ff}.bar code{color:#c2d0ec;font-size:13px}
+.title{margin:28px 0 20px}.stats{gap:24px;padding-right:10px}.stats strong{font:600 23px var(--mono);margin-right:6px}.stats span{color:var(--muted);font-size:13px}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(157px,1fr));gap:10px;margin-bottom:18px}
+button,select{cursor:pointer;font:inherit;color:inherit;border-radius:8px;border:1px solid var(--edge);background:white;padding:5px 12px}button:focus-visible,select:focus-visible{outline:3px solid #0c84b2}button:hover{background:#f4f5ff}
+nav button{padding:13px 15px;text-align:left;font-weight:620;border-bottom-width:2px}nav button[aria-pressed=true]{border-color:var(--blue);box-shadow:inset 0 -2px var(--blue);background:#f1f1ff}
+.flag{font-size:12px;font-weight:500;display:flex;gap:6px;align-items:center;margin-top:4px;white-space:nowrap}
+.flag:before{content:"";display:block;width:7px;height:7px;border-radius:100%;background:currentColor}
+.CONFIRMED{color:var(--warn)}.NO_WITNESS{color:var(--teal)}.UNKNOWN{color:#885400}
+.box{background:white;border:1px solid var(--edge);border-radius:12px;min-width:0;overflow:hidden}
+.intro{padding:20px 24px;border-bottom:1px solid var(--edge)}.intro p{margin-top:4px}.badge{color:var(--teal);background:#e5f6ef;padding:3px 10px;border-radius:6px;font-size:13px;font-weight:600}
+.grid{display:grid;grid-template-columns:1fr 1fr}.grid>div{min-width:0;padding:20px 24px}.grid>div+div{border-left:1px solid var(--edge)}
+.sub,.help{font-size:13px}.sub{overflow-wrap:anywhere}.controls{gap:0;padding:2px;background:#ecedf4;border-radius:7px}.controls button{background:transparent;font-size:13px;border:0;padding:4px 10px;border-radius:5px;color:var(--muted)}.controls .on{background:white;color:var(--blue);box-shadow:0 1px 4px #25345e23;font-weight:650}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:14px 0 10px;white-space:nowrap;font-size:14px}
+td,th{padding:8px 10px;text-align:right;border-bottom:1px solid #ebedf3}th{font-weight:500;font-size:13px;background:#f5f6fa;color:#526178}th:first-child,td:first-child{text-align:left}tr.changed{background:#fff1e9;color:var(--warn);font-weight:650}.excluded td:last-child{color:var(--warn)}
+.letter{display:inline-block;text-align:center;font:600 13px/23px var(--mono);width:23px;border-radius:5px;background:#e8eaff;color:var(--blue)}.letter.B{background:#d7f5ed;color:var(--teal)}
+.scroll{overflow:auto}.chart{width:100%;display:block;max-height:248px}.chart text{font:600 17px var(--mono)}.chart .lab{font:13px system-ui;fill:#57677f}.chart .rank{font-size:12px;fill:#708096}
+.note{padding:14px 24px;background:#f9faff;border-top:1px solid var(--edge);color:#40516d;font-size:14px}.note b{color:var(--blue)}
+.lower{display:grid;grid-template-columns:1.35fr 1fr;margin:18px 0;gap:16px}.lower h3{padding:14px 20px 10px}pre{background:#192740;color:#e4eaff;min-height:100px;margin:0;padding:14px 0;overflow:auto;font:14px/1.85 var(--mono);tab-size:4}.line{border-left:3px solid transparent;padding-right:20px;display:block;min-width:100%;width:max-content}.hit{background:#32466b;border-color:#b5bcff}.line i{font-style:normal;display:inline-block;color:#a1b6d6;text-align:right;width:38px;margin-right:16px;user-select:none}.box p.small{padding:11px 20px;font-size:13px;overflow-wrap:anywhere}
+#flow{padding:0 20px 16px}#flow .row{font-size:14px;gap:6px;border-bottom:1px solid #edf0f5;padding:6px 0}#flow code{color:var(--blue)}
+details{padding:14px 20px;margin-bottom:14px;overflow-wrap:anywhere}summary{font-weight:630;cursor:pointer}details p{margin:8px 0;font-size:14px}footer{font-size:13px;padding:6px 0 28px}
+@media(max-width:805px){.grid,.lower{grid-template-columns:1fr}.grid>div+div{border-left:0;border-top:1px solid var(--edge)}.wrap{padding:0 14px}.intro,.grid>div{padding:15px}.brand{font-size:17px;gap:6px}.bar code{font-size:10px}h1{font-size:24px}.stats{gap:14px}.title{margin:18px 0 14px}nav{gap:6px;grid-template-columns:1fr 1fr}nav button{font-size:14px;padding:9px}.flag{font-size:11px}td,th{padding:6px 5px}pre{font-size:12px}.bar{height:auto;min-height:60px;gap:4px}.chart text{font-size:18px}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar"><div class="brand">
+<svg width="33" height="33" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#5559df"/><path d="M7 10L27 24" stroke="#a8ffe5" stroke-width="3.1" stroke-linecap="round"/><path d="M7 24L27 10M20 10H27V17" stroke="#fff" stroke-width="3.1" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>
+<span>Rank<b>Witness</b></span></div><code id="ver"></code></div></header>
+<main class="wrap">
+<section class="title"><div><h1>评测脚本分析</h1><p id="scope" class="sub"></p></div><div class="stats" id="stats"></div></section>
+<nav id="tabs" aria-label="检查项目"></nav>
+<section id="focus" class="box" aria-live="polite"></section>
+<div class="lower"><section class="box"><h3>评分源码</h3><pre id="src"></pre><p id="call" class="small"></p></section>
+<section class="box"><h3>数据流与有效记录</h3><div id="flow"></div></section></div>
+<details class="box"><summary>分析范围、判定规则与复现</summary><p id="bounds"></p>
+<p>只有两边都能得到有限分数时才比较。反超要求严格胜负互换，平局不算。每次至多变动一条记录。有效题集以聚合实际使用的非缺失分数为准。</p>
+<p>最小性按题数计算。没有找到反例仅表示给定范围内没有满足条件的输入。执行超时及不支持的语句会单独标记。</p>
+<p>在报告所在目录运行 <code>python reproduce.py</code> 重放全部已确认的反例。脚本含原始评分代码，仅运行受信任的文件。完整输入与证据见 <code>cases.csv</code> 和 <code>result.json</code>。</p></details>
+<footer>RankWitness · 本地生成的离线报告。反例展示评分规则的后果，是否需要修改取决于评测目标。</footer>
+</main>
+<script id="payload" type="application/json">{"format": "rankwitness/1", "titles": {"failure": "失败后反超", "dominance": "逐题占优却落败", "monotonicity": "单题提分后总分下降", "coverage": "有效题集不一致", "duplicate": "重复一行改变胜负"}, "source": "def evaluate(df):\n    if df[\"score\"].isna().any():\n        valid = df.dropna(subset=[\"score\"])\n        return valid.groupby(\"model\")[\"score\"].mean()\n    return df.groupby(\"model\")[\"score\"].mean()\n", "entry": "evaluate", "bounds": {"tasks": 3, "low": 0, "high": 100, "failure": null, "timeout_ms": 5000, "prune": true, "minimize": true}, "steps": [], "findings": [{"property": "failure", "status": "CONFIRMED", "reason": "replayed with pandas", "queries": 2, "elapsed_ms": 297, "witness": {"case": {"tasks": 2, "change": "failure", "index": 0}, "before": {"rows": [{"model": "A", "task": 1, "status": "ok", "score": 0}, {"model": "A", "task": 2, "status": "ok", "score": 2}, {"model": "B", "task": 1, "status": "ok", "score": 3}, {"model": "B", "task": 2, "status": "ok", "score": 0}], "scores": {"A": 1.0, "B": 1.5}, "used": {"A": [1, 2], "B": [1, 2]}, "trace": [], "active": [0, 1, 2, 3]}, "after": {"rows": [{"model": "A", "task": 1, "status": "timeout", "score": null}, {"model": "A", "task": 2, "status": "ok", "score": 2}, {"model": "B", "task": 1, "status": "ok", "score": 3}, {"model": "B", "task": 2, "status": "ok", "score": 0}], "scores": {"A": 2.0, "B": 1.5}, "used": {"A": [2], "B": [1, 2]}, "trace": [[1, 2, 3]], "active": [1, 2, 3]}}}, {"property": "dominance", "status": "NO_WITNESS", "reason": "monotone aggregate over fixed complete inputs", "queries": 0, "elapsed_ms": 0, "witness": null}, {"property": "monotonicity", "status": "NO_WITNESS", "reason": "monotone aggregate over fixed complete inputs", "queries": 0, "elapsed_ms": 0, "witness": null}, {"property": "coverage", "status": "CONFIRMED", "reason": "replayed with pandas", "queries": 2, "elapsed_ms": 253, "witness": {"case": {"tasks": 2, "change": "failure", "index": 0}, "before": {"rows": [{"model": "A", "task": 1, "status": "ok", "score": 0}, {"model": "A", "task": 2, "status": "ok", "score": 0}, {"model": "B", "task": 1, "status": "ok", "score": 0}, {"model": "B", "task": 2, "status": "ok", "score": 0}], "scores": {"A": 0.0, "B": 0.0}, "used": {"A": [1, 2], "B": [1, 2]}, "trace": [], "active": [0, 1, 2, 3]}, "after": {"rows": [{"model": "A", "task": 1, "status": "timeout", "score": null}, {"model": "A", "task": 2, "status": "ok", "score": 0}, {"model": "B", "task": 1, "status": "ok", "score": 0}, {"model": "B", "task": 2, "status": "ok", "score": 0}], "scores": {"A": 0.0, "B": 0.0}, "used": {"A": [2], "B": [1, 2]}, "trace": [[1, 2, 3]], "active": [1, 2, 3]}}}, {"property": "duplicate", "status": "CONFIRMED", "reason": "replayed with pandas", "queries": 4, "elapsed_ms": 289, "witness": {"case": {"tasks": 2, "change": "duplicate", "index": 0}, "before": {"rows": [{"model": "A", "task": 1, "status": "ok", "score": 0}, {"model": "A", "task": 2, "status": "ok", "score": 4}, {"model": "B", "task": 1, "status": "ok", "score": 3}, {"model": "B", "task": 2, "status": "ok", "score": 0}], "scores": {"A": 2.0, "B": 1.5}, "used": {"A": [1, 2], "B": [1, 2]}, "trace": [], "active": [0, 1, 2, 3]}, "after": {"rows": [{"model": "A", "task": 1, "status": "ok", "score": 0}, {"model": "A", "task": 2, "status": "ok", "score": 4}, {"model": "B", "task": 1, "status": "ok", "score": 3}, {"model": "B", "task": 2, "status": "ok", "score": 0}, {"model": "A", "task": 1, "status": "ok", "score": 0}], "scores": {"A": 1.3333333333333333, "B": 1.5}, "used": {"A": [1, 2], "B": [1, 2]}, "trace": [], "active": [0, 1, 2, 3, 4]}}}], "versions": {"pandas": "2.2.2", "z3": "4.13.4"}, "timeout_path": {"steps": [{"line": 3, "op": "filter", "arg": ["notna"]}], "line": 4, "aggregate": "mean", "calls": [["evaluate", 1]], "branches": [[2, true]]}, "aggregate": "mean", "line": 5, "calls": [["evaluate", 1]], "branches": [[2, false]]}</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const d=JSON.parse($("payload").textContent), b=d.bounds;
+const labels={CONFIRMED:"已复现",NO_WITNESS:"范围内未发现",UNKNOWN:"无法判定"};
+const rules={
+ failure:["一条记录超时后，该模型由落后变成领先。","若约定按全部题目计分，可显式设置超时分值，同时报告完成率。"],
+ dominance:["一方在每道题上的原始分数都更高，汇总后却落后。","核对指标方向、变换公式和两边纳入的题目。"],
+ monotonicity:["提高一条记录的原始分数，模型自己的总分反而降低。","检查是否有反向计分或因阈值导致的分母变化。"],
+ coverage:["两个模型参与聚合的有效题目集合不同。","检查两边的题目标识。若只比较共同题目，请同时披露覆盖率。"],
+ duplicate:["在末尾追加一条完全相同的记录后，两个模型的胜负互换。","若每题只应计一次，用模型和题号作为联合键去重。多次独立采样需要另行定义权重。"]
+};
+const ops={project:"列投影",filter:"条件筛选",fill:"填补缺失值",affine:"分数换算",unique:"按模型与题号去重"};
+function add(p,t,text="",cls=""){const el=document.createElement(t);el.className=cls;el.textContent=text;p.append(el);return el}
+function fmt(x){return x===null?"NaN":String(+x.toFixed(4))}
+$("ver").textContent="pandas "+d.versions.pandas+"  /  Z3 "+d.versions.z3;
+$("scope").textContent="2 个模型 · 每个模型 1 至 "+b.tasks+" 道题 · 整数分值 "+b.low+" 至 "+b.high+" · 超时记为 "+fmt(b.failure);
+$("bounds").textContent=$("scope").textContent+" · 每项搜索预算 "+b.timeout_ms+" ms · 抽象推断"+(b.prune?"开启":"关闭")+" · 分值缩减"+(b.minimize?"开启":"关闭");
+for(const [key,label] of Object.entries(labels)){
+ const el=add($("stats"),"div");add(el,"strong",d.findings.filter(x=>x.status===key).length,key);add(el,"span",label);
+}
+const activeLines=new Set([...d.steps.map(s=>s.line),d.line]);
+d.source.trimEnd().split(/\r?\n/).forEach((s,i)=>{
+ const line=add($("src"),"span","","line"+(activeLines.has(i+1)?" hit":""));add(line,"i",i+1);line.append(document.createTextNode(s||" "));
+});
+$("call").textContent=d.calls?.length?"分析的函数  "+d.calls.map(x=>x[0]+"  L"+x[1]).join("  ·  "):"顶层评分语句";
+function graph(parent,w,phase){
+ const svg=document.createElementNS("http://www.w3.org/2000/svg","svg");svg.setAttribute("class","chart");svg.setAttribute("viewBox","0 0 440 208");parent.append(svg);
+ function draw(tag,attrs,content=""){const n=document.createElementNS(svg.namespaceURI,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);n.textContent=content;svg.append(n)}
+ function y(s,m){const other=m==="A"?"B":"A";return s[m]>s[other]?64:s[m]<s[other]?155:m==="A"?94:124}
+ for(const [x,p] of [[110,"before"],[330,"after"]]){
+   draw("rect",{x:x-99,y:10,width:198,height:189,rx:9,fill:phase===p?"#f4f4ff":"#fafbfd"});
+   draw("text",{x,y:34,class:"lab","text-anchor":"middle"},p==="before"?"原始汇总":"变化后汇总");
+ }
+ for(const m of ["A","B"]){
+   const color=m==="A"?"#4342bd":"#007563",s=w.before.scores,t=w.after.scores;
+   const y1=y(s,m),y2=y(t,m);
+   draw("path",{d:"M 138 "+y1+" C 210 "+y1+" 230 "+y2+" 302 "+y2,stroke:color,"stroke-width":3,fill:"none"});
+   for(const [x,yy,val,side] of [[138,y1,s[m],-1],[302,y2,t[m],1]]){
+     draw("circle",{cx:x,cy:yy,r:6,fill:color,stroke:"white","stroke-width":2});
+     const str=m+" "+fmt(val);
+     draw("text",{x:x+side*14,y:yy+6,fill:color,"text-anchor":side<0?"end":"start",...(str.length>10?{textLength:103,lengthAdjust:"spacingAndGlyphs"}:{})},str);
+   }
+ }
+}
+
+function flow(w,phase){
+ const box=$("flow");box.replaceChildren();
+ if(!d.aggregate){add(box,"p","源码超出了分析子集。");return}
+ const s=w?.[phase];
+ function row(key,value){const line=add(box,"div","","row");add(line,"span",key);add(line,"code",value)}
+ row("输入记录",s?String(s.rows.length)+" 行":"df");
+ const path=(w?.case.change==="failure"&&phase==="after"&&d.timeout_path)||d;
+ $("call").textContent=path.calls?.length?"分析的函数  "+path.calls.map(x=>x[0]+"  L"+x[1]).join("  ·  "):"顶层评分语句";
+ const reached=new Set([...path.steps.map(s=>s.line),path.line,...path.branches.map(x=>x[0])]);
+ document.querySelectorAll("#src .line").forEach((el,i)=>el.classList.toggle("hit",reached.has(i+1)));
+ path.branches.forEach(([line,decision])=>row("L"+line+"  条件分支",String(decision)));
+ path.steps.forEach((step,i)=>row("L"+step.line+"  "+ops[step.op],s?s.trace[i].length+" 行":step.op));
+ row("L"+path.line+"  按模型聚合",path.aggregate+"()");
+ if(s)row("有效记录",s.active.length+" / "+s.rows.length);
+}
+function show(i,phase="after"){
+ [...$("tabs").children].forEach((el,j)=>el.setAttribute("aria-pressed",String(i===j)));
+ const f=d.findings[i],w=f.witness,key=f.property,root=$("focus");root.replaceChildren();
+ flow(w,phase);
+ const intro=add(root,"div","","intro"),header=add(intro,"div","","row");
+ add(header,"h2",d.titles[key]);add(header,"span",w?"Pandas 已复现 · 最少 "+w.case.tasks+" 题":labels[f.status],"badge");
+ add(intro,"p",w?rules[key][0]:"检查条件为「"+rules[key][0]+"」");
+ if(w){
+   const grid=add(root,"div","","grid"),left=add(grid,"div"),right=add(grid,"div");
+   const heading=add(left,"div","","row");add(heading,"h3","反例数据");
+   const switcher=add(heading,"div","","controls");
+   for(const [p,t] of [["before","原始"],["after","变化后"]]){
+      const btn=add(switcher,"button",t,phase===p?"on":"");
+      btn.setAttribute("aria-pressed",String(phase===p));btn.onclick=()=>{show(i,p);document.querySelector(".controls .on").focus({preventScroll:true})};
+   }
+   const table=add(add(left,"div","","scroll"),"table"),th=add(table,"tr");
+   for(const title of ["模型","题号","原始分","状态","纳入聚合"])add(th,"th",title);
+   const s=w[phase];
+   s.rows.forEach((row,k)=>{
+      const changed=w.case.change==="duplicate"&&phase==="after"?k===s.rows.length-1:k===w.case.index;
+      const active=s.active.includes(k),tr=add(table,"tr","",(changed?"changed ":"")+(active?"":"excluded"));
+      add(add(tr,"td"),"span",row.model,"letter "+row.model);
+      for(const value of [row.task,fmt(row.score),row.status==="ok"?"正常":"超时",active?"是":"否"])add(tr,"td",value);
+   });
+   add(left,"p",w.case.index>=0?"高亮行对应本次变化，可切换查看原始数据。":"此反例只需一张输入表。","sub");
+   const title=add(right,"div","","row");add(title,"h3","排名与得分");add(title,"span","纵向位置表示名次","sub");
+   graph(right,w,phase);
+   add(right,"p","有效题目　A  {"+s.used.A.join(", ")+"}　 B  {"+s.used.B.join(", ")+"}","sub");
+   const note=add(root,"div","","note");add(note,"b","复核建议　");note.append(document.createTextNode(rules[key][1]));
+ }else{
+   const note=add(root,"div","","note");add(note,"b",f.status==="UNKNOWN"?"未完成检查　":"判定依据　");
+   const reasons={"same keys and no excluded score":"两边使用相同的键，且不会跳过缺失分数。","monotone aggregate over fixed complete inputs":"题集固定，分数变换与聚合均为单调非减。","bounded search exhausted":"已遍历约定范围内的结构，未找到满足条件的可比较输入。","duplicate removed by (model, task) key":"按模型与题号去重消除了追加行的影响。"};
+   note.append(document.createTextNode(reasons[f.reason]||f.reason));
+ }
+ const stats=add($("flow"),"div","","row");add(stats,"span","求解 "+f.queries+" 次");add(stats,"code",f.elapsed_ms+" ms");
+}
+d.findings.forEach((f,i)=>{const button=add($("tabs"),"button",d.titles[f.property]);add(button,"span",labels[f.status],"flag "+f.status);button.onclick=()=>show(i)});
+show(Math.max(0,d.findings.findIndex(f=>f.witness)));
+</script>
+</body>
+</html>
